@@ -1,0 +1,894 @@
+<title>The Deed House</title>
+<style>
+  /* ============ TOKENS ============ */
+  :root{
+    --ground:#E9ECE3;
+    --ground-deep:#DFE3D8;
+    --surface:#F4F6EF;
+    --surface-2:#EDF0E7;
+    --ink:#171E1A;
+    --ink-soft:#3D4842;
+    --ink-mute:#6A756E;
+    --rule:#C3CBBA;
+    --rule-soft:#D6DCCD;
+    --accent:#5E3B76;
+    --on-accent:#F4F6EF;
+    --accent-soft:#EDE4F2;
+    --accent-line:#A98DBC;
+    --flag:#A63A2B;
+    --flag-soft:#F3E3DF;
+    --shadow:rgba(23,30,26,.10);
+    --shadow-lift:rgba(23,30,26,.16);
+
+    --display:"Iowan Old Style","Palatino Linotype",Palatino,"Book Antiqua","URW Palladio L",Georgia,serif;
+    --body:system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+    --mono:"JetBrains Mono","SF Mono","Cascadia Mono",Consolas,"DejaVu Sans Mono","Courier New",monospace;
+    --bn:"Nirmala UI","Shonar Bangla","Noto Sans Bengali",Vrinda,"Bangla MN",var(--body);
+
+    --measure:66ch;
+    --pad:clamp(1.15rem,4vw,2.75rem);
+  }
+  @media (prefers-color-scheme: dark){
+    :root:not([data-theme="light"]){
+      --ground:#131711;
+      --ground-deep:#0E120D;
+      --surface:#1B2019;
+      --surface-2:#222820;
+      --ink:#E4E9DC;
+      --ink-soft:#BAC2B2;
+      --ink-mute:#8E9887;
+      --rule:#2F3729;
+      --rule-soft:#262D22;
+      --accent:#B492CE;
+      --on-accent:#131711;
+      --accent-soft:#2A2233;
+      --accent-line:#6B5480;
+      --flag:#D4705E;
+      --flag-soft:#2E211D;
+      --shadow:rgba(0,0,0,.42);
+      --shadow-lift:rgba(0,0,0,.55);
+    }
+  }
+  :root[data-theme="dark"]{
+    --ground:#131711;
+    --ground-deep:#0E120D;
+    --surface:#1B2019;
+    --surface-2:#222820;
+    --ink:#E4E9DC;
+    --ink-soft:#BAC2B2;
+    --ink-mute:#8E9887;
+    --rule:#2F3729;
+    --rule-soft:#262D22;
+    --accent:#B492CE;
+    --on-accent:#131711;
+    --accent-soft:#2A2233;
+    --accent-line:#6B5480;
+    --flag:#D4705E;
+    --flag-soft:#2E211D;
+    --shadow:rgba(0,0,0,.42);
+    --shadow-lift:rgba(0,0,0,.55);
+  }
+
+  /* ============ BASE ============ */
+  *{box-sizing:border-box}
+  body{
+    margin:0;
+    background:var(--ground);
+    color:var(--ink);
+    font-family:var(--body);
+    font-size:clamp(15px,.55vw + 13.4px,17px);
+    line-height:1.62;
+    -webkit-font-smoothing:antialiased;
+    overflow-x:hidden;
+  }
+  h1,h2,h3,h4{font-family:var(--display);font-weight:600;text-wrap:balance;margin:0;line-height:1.14;letter-spacing:-.012em}
+  p{margin:0}
+  a{color:inherit}
+  .bn{font-family:var(--bn)}
+  .num{font-family:var(--mono);font-variant-numeric:tabular-nums;font-feature-settings:"tnum" 1}
+
+  .wrap{width:min(1180px,100% - var(--pad)*2);margin-inline:auto}
+  .measure{max-width:var(--measure)}
+
+  .eyebrow{
+    font-family:var(--body);
+    font-size:.685rem;
+    letter-spacing:.16em;
+    text-transform:uppercase;
+    font-weight:600;
+    color:var(--ink-mute);
+  }
+  .eyebrow .bn{letter-spacing:.04em;text-transform:none}
+
+  :where(a,button,input,select,summary):focus-visible{
+    outline:2px solid var(--accent);
+    outline-offset:3px;
+    border-radius:2px;
+  }
+
+  /* ============ HEADER ============ */
+  header.site{
+    position:sticky;top:0;z-index:40;
+    background:var(--ground);
+    background:color-mix(in srgb,var(--ground) 88%,transparent);
+    backdrop-filter:blur(10px);
+    border-bottom:1px solid var(--rule-soft);
+  }
+  .bar{display:flex;align-items:center;gap:clamp(1rem,3vw,2.5rem);padding:.85rem 0;}
+  .mark{display:flex;align-items:baseline;gap:.55rem;text-decoration:none;margin-right:auto}
+  .mark strong{font-family:var(--display);font-size:1.12rem;font-weight:600;letter-spacing:-.02em}
+  .mark .bn{font-size:.94rem;color:var(--ink-mute)}
+  nav.main{display:flex;gap:1.6rem}
+  nav.main a{font-size:.845rem;color:var(--ink-soft);text-decoration:none;padding:.2rem 0;border-bottom:1px solid transparent}
+  nav.main a:hover{color:var(--ink);border-bottom-color:var(--accent-line)}
+  @media (max-width:760px){nav.main{display:none}}
+
+  .btn{
+    display:inline-flex;align-items:center;gap:.5rem;
+    font:inherit;font-size:.855rem;font-weight:600;
+    padding:.6rem 1.05rem;border-radius:2px;
+    text-decoration:none;cursor:pointer;
+    border:1px solid var(--accent);
+    background:var(--accent);color:var(--on-accent);
+    transition:transform .15s ease, box-shadow .15s ease;
+  }
+  .btn:hover{transform:translateY(-1px);box-shadow:0 4px 14px var(--shadow)}
+  .btn.ghost{background:transparent;color:var(--ink);border-color:var(--rule)}
+  .btn.ghost:hover{border-color:var(--accent);color:var(--accent)}
+
+  /* ============ HERO ============ */
+  .hero{position:relative;padding:clamp(2.75rem,7vw,5.5rem) 0 clamp(2.5rem,6vw,4.5rem);overflow:hidden}
+  #parcels{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;opacity:.9}
+  .hero .wrap{position:relative;z-index:2}
+  .hero-grid{display:grid;grid-template-columns:minmax(0,1.02fr) minmax(0,.98fr);gap:clamp(2rem,5vw,4rem);align-items:start}
+  @media (max-width:940px){.hero-grid{grid-template-columns:1fr;gap:2.4rem}}
+
+  .hero h1{font-size:clamp(2.1rem,5.1vw,3.5rem);margin-top:1rem}
+  .hero h1 em{font-style:italic;color:var(--accent)}
+  .hero-lede{margin-top:1.25rem;font-size:clamp(1rem,.4vw + .92rem,1.115rem);color:var(--ink-soft);max-width:52ch}
+  .hero-cta{display:flex;flex-wrap:wrap;gap:.7rem;margin-top:1.9rem}
+  .hero-note{margin-top:1.6rem;padding-top:1.1rem;border-top:1px solid var(--rule-soft);font-size:.84rem;color:var(--ink-mute);max-width:46ch}
+
+  /* ============ COST SHEET ============ */
+  .sheet{
+    background:var(--surface);
+    border:1px solid var(--rule);
+    border-radius:3px;
+    box-shadow:0 1px 0 var(--rule-soft), 0 18px 44px -22px var(--shadow-lift);
+    overflow:hidden;
+  }
+  .sheet-head{
+    display:flex;align-items:center;justify-content:space-between;gap:1rem;
+    padding:.85rem 1.15rem;
+    border-bottom:1px solid var(--rule);
+    background:var(--surface-2);
+  }
+  .sheet-head .ttl{font-family:var(--display);font-size:.98rem;font-weight:600}
+  .sheet-head .ttl .bn{font-family:var(--bn);color:var(--ink-mute);font-weight:400;font-size:.88rem}
+  .numeral-toggle{display:flex;border:1px solid var(--rule);border-radius:2px;overflow:hidden}
+  .numeral-toggle button{
+    font:inherit;font-size:.75rem;font-weight:600;
+    padding:.24rem .55rem;border:0;cursor:pointer;
+    background:transparent;color:var(--ink-mute);
+  }
+  .numeral-toggle button[aria-pressed="true"]{background:var(--accent);color:var(--on-accent)}
+
+  .inputs{display:grid;grid-template-columns:repeat(3,1fr);gap:0;border-bottom:1px solid var(--rule)}
+  @media (max-width:520px){.inputs{grid-template-columns:1fr;}}
+  .field{padding:.8rem 1.15rem;border-right:1px solid var(--rule-soft)}
+  .field:last-child{border-right:0}
+  @media (max-width:520px){.field{border-right:0;border-bottom:1px solid var(--rule-soft)}.field:last-child{border-bottom:0}}
+  .field label{display:block;font-size:.665rem;letter-spacing:.11em;text-transform:uppercase;font-weight:600;color:var(--ink-mute);margin-bottom:.32rem}
+  .field label .bn{text-transform:none;letter-spacing:0;font-size:.78rem}
+  .field input{
+    width:100%;font-family:var(--mono);font-variant-numeric:tabular-nums;
+    font-size:1rem;font-weight:500;color:var(--ink);
+    background:transparent;border:0;border-bottom:1px solid var(--rule);
+    padding:.16rem 0;
+  }
+  .field input:focus{outline:0;border-bottom-color:var(--accent)}
+
+  .lines{padding:.95rem 1.15rem 1.15rem}
+  .row{display:flex;align-items:baseline;gap:.55rem;padding:.34rem 0;font-size:.875rem}
+  .row .lbl{color:var(--ink-soft);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .row .lbl .bn{color:var(--ink)}
+  .row .rate{font-family:var(--mono);font-size:.72rem;color:var(--ink-mute);white-space:nowrap}
+  .leader{flex:1 1 auto;min-width:1.2rem;border-bottom:1px dotted var(--rule);transform:translateY(-.28em)}
+  .row .amt{font-family:var(--mono);font-variant-numeric:tabular-nums;font-size:.9rem;white-space:nowrap}
+  .row.gov .amt{color:var(--ink)}
+  .row.ours .lbl{color:var(--accent)}
+  .row.ours .amt{color:var(--accent)}
+  .row.flash .amt{background:var(--accent-soft);box-shadow:0 0 0 3px var(--accent-soft);border-radius:1px}
+  @media (prefers-reduced-motion: no-preference){
+    .row .amt{transition:background .45s ease, box-shadow .45s ease}
+  }
+  .subhead{
+    font-size:.645rem;letter-spacing:.14em;text-transform:uppercase;font-weight:700;
+    color:var(--ink-mute);margin:.85rem 0 .1rem;padding-top:.7rem;border-top:1px solid var(--rule-soft);
+  }
+  .subhead:first-child{margin-top:0;padding-top:0;border-top:0}
+  .total{
+    display:flex;align-items:baseline;gap:.6rem;margin-top:.9rem;padding-top:.8rem;
+    border-top:2px solid var(--ink);
+  }
+  .total .lbl{font-family:var(--display);font-size:1rem;font-weight:600}
+  .total .amt{font-family:var(--mono);font-variant-numeric:tabular-nums;font-size:1.42rem;font-weight:600;letter-spacing:-.02em}
+  .sheet-foot{
+    padding:.7rem 1.15rem .9rem;border-top:1px solid var(--rule-soft);
+    background:var(--surface-2);font-size:.735rem;color:var(--ink-mute);
+  }
+  .sheet-foot b{color:var(--ink-soft);font-weight:600}
+
+  /* ============ SECTIONS ============ */
+  section{padding:clamp(3rem,7vw,5.5rem) 0}
+  .band{background:var(--ground-deep);border-block:1px solid var(--rule-soft)}
+  .sec-head{max-width:var(--measure)}
+  .sec-head h2{font-size:clamp(1.6rem,3.2vw,2.3rem);margin-top:.7rem}
+  .sec-head p{margin-top:.95rem;color:var(--ink-soft)}
+
+  /* problem */
+  .problems{display:grid;grid-template-columns:repeat(auto-fit,minmax(255px,1fr));gap:0;margin-top:2.6rem;border-top:1px solid var(--rule)}
+  .prob{padding:1.5rem 1.4rem 1.6rem;border-right:1px solid var(--rule-soft);border-bottom:1px solid var(--rule-soft)}
+  .prob:last-child{border-right:0}
+  .prob .tag{font-family:var(--mono);font-size:.7rem;color:var(--flag);letter-spacing:.06em}
+  .prob h3{font-size:1.09rem;margin:.55rem 0 .5rem}
+  .prob p{font-size:.885rem;color:var(--ink-soft)}
+  .prob .fig{margin-top:.9rem;font-family:var(--mono);font-size:.78rem;color:var(--ink-mute);padding-top:.7rem;border-top:1px dotted var(--rule)}
+  .prob .fig s{color:var(--flag);text-decoration-thickness:1px}
+
+  /* modules */
+  .mods{display:grid;grid-template-columns:repeat(auto-fit,minmax(275px,1fr));gap:1px;margin-top:2.6rem;background:var(--rule-soft);border:1px solid var(--rule-soft)}
+  .mod{background:var(--ground);padding:1.55rem 1.45rem 1.7rem;display:flex;flex-direction:column;gap:.6rem}
+  .mod .bnttl{font-family:var(--bn);font-size:1.16rem;font-weight:600;color:var(--accent);line-height:1.3}
+  .mod h3{font-size:1.02rem}
+  .mod p{font-size:.875rem;color:var(--ink-soft)}
+  .mod ul{margin:.35rem 0 0;padding:0;list-style:none;display:flex;flex-direction:column;gap:.34rem}
+  .mod li{font-size:.815rem;color:var(--ink-mute);padding-left:1.05rem;position:relative}
+  .mod li::before{content:"";position:absolute;left:0;top:.62em;width:.42rem;height:1px;background:var(--accent-line)}
+
+  /* pipeline */
+  .stages{display:grid;grid-template-columns:repeat(auto-fit,minmax(215px,1fr));gap:0;margin-top:2.7rem}
+  .stage{padding:1.3rem 1.3rem 1.5rem 0;border-top:2px solid var(--rule);position:relative}
+  .stage::after{content:"";position:absolute;left:0;top:-2px;width:38%;height:2px;background:var(--accent)}
+  .stage .idx{font-family:var(--mono);font-size:.75rem;color:var(--accent);letter-spacing:.08em}
+  .stage h3{font-family:var(--bn);font-size:1.12rem;margin:.5rem 0 .1rem}
+  .stage .en{font-size:.79rem;letter-spacing:.06em;text-transform:uppercase;color:var(--ink-mute);font-weight:600}
+  .stage p{margin-top:.6rem;font-size:.855rem;color:var(--ink-soft)}
+  .stage .meta{margin-top:.7rem;font-family:var(--mono);font-size:.735rem;color:var(--ink-mute)}
+
+  /* pricing */
+  .plans{display:grid;grid-template-columns:repeat(auto-fit,minmax(258px,1fr));gap:1.1rem;margin-top:2.7rem}
+  .plan{background:var(--surface);border:1px solid var(--rule);border-radius:3px;padding:1.5rem 1.4rem 1.6rem;display:flex;flex-direction:column;gap:.55rem}
+  .plan.feature{border-color:var(--accent);box-shadow:0 14px 36px -24px var(--shadow-lift)}
+  .plan .pname{font-family:var(--display);font-size:1.14rem;font-weight:600}
+  .plan .pname .bn{font-family:var(--bn);color:var(--ink-mute);font-weight:400;font-size:.92rem}
+  .plan .price{font-family:var(--mono);font-variant-numeric:tabular-nums;font-size:1.75rem;font-weight:600;letter-spacing:-.03em;margin-top:.3rem}
+  .plan .price small{font-size:.72rem;font-weight:400;color:var(--ink-mute);letter-spacing:0}
+  .plan .who{font-size:.83rem;color:var(--ink-soft);padding-bottom:.7rem;border-bottom:1px dotted var(--rule)}
+  .plan ul{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:.42rem;flex:1}
+  .plan li{font-size:.845rem;color:var(--ink-soft);padding-left:1.15rem;position:relative}
+  .plan li::before{content:"\0000B7";position:absolute;left:.3rem;top:-.06em;color:var(--accent);font-weight:700;font-size:1.15rem}
+  .plan .btn{margin-top:.9rem;justify-content:center}
+
+  /* closing */
+  .close{text-align:center;padding-block:clamp(3.2rem,8vw,6rem)}
+  .close h2{font-size:clamp(1.7rem,4vw,2.65rem);max-width:19ch;margin-inline:auto}
+  .close p{margin:1.15rem auto 0;max-width:50ch;color:var(--ink-soft)}
+  .close .hero-cta{justify-content:center}
+
+  footer.site{border-top:1px solid var(--rule);padding:2.2rem 0 2.8rem;font-size:.815rem;color:var(--ink-mute)}
+  .foot-grid{display:flex;flex-wrap:wrap;gap:1.5rem;justify-content:space-between;align-items:flex-start}
+  footer.site .disclaimer{max-width:56ch;line-height:1.6}
+  footer.site b{color:var(--ink-soft);font-weight:600}
+
+  @media (prefers-reduced-motion: no-preference){
+    .reveal{opacity:0;transform:translateY(14px);transition:opacity .7s ease,transform .7s ease}
+    .reveal.in{opacity:1;transform:none}
+  }
+</style>
+
+<header class="site">
+  <div class="wrap bar">
+    <a class="mark" href="#top">
+      <strong>The Deed House</strong>
+      <span class="bn">&#2470;&#2482;&#2495;&#2482;&#2454;&#2494;&#2472;&#2494;</span>
+    </a>
+    <nav class="main">
+      <a href="#problem">Why the sheet</a>
+      <a href="#modules">Modules</a>
+      <a href="#pipeline">Pipeline</a>
+      <a href="#pricing">Pricing</a>
+    </nav>
+    <a class="btn" href="#demo">Book a demo</a>
+  </div>
+</header>
+
+<main id="top">
+
+  <!-- ============ HERO ============ -->
+  <section class="hero">
+    <canvas id="parcels" aria-hidden="true"></canvas>
+    <div class="wrap">
+      <div class="hero-grid">
+
+        <div>
+          <p class="eyebrow">Land registration software for Bangladesh &#183; <span class="bn">&#2470;&#2482;&#2495;&#2482;&#2454;&#2494;&#2472;&#2494;</span></p>
+          <h1>Every deed begins with a number<br>the client <em>doesn't trust</em>.</h1>
+          <p class="hero-lede">
+            The Deed House turns registration maths &#8212; <span class="bn">&#2441;&#2510;&#2488;&#2503; &#2453;&#2480;</span>, <span class="bn">&#2488;&#2509;&#2463;&#2509;&#2479;&#2494;&#2478;&#2509;&#2474; &#2465;&#2495;&#2441;&#2463;&#2495;</span>,
+            <span class="bn">&#2488;&#2509;&#2469;&#2494;&#2472;&#2496;&#2479;&#2492; &#2488;&#2480;&#2453;&#2494;&#2480; &#2453;&#2480;</span>, <span class="bn">&#2480;&#2503;&#2460;&#2495;&#2488;&#2509;&#2463;&#2509;&#2480;&#2503;&#2486;&#2472; &#2475;&#2495;</span> &#8212; into an itemised sheet your
+            client can read in thirty seconds. Then it tracks the file all the way to the <span class="bn">&#2437;&#2476;&#2495;&#2453;&#2482; &#2472;&#2453;&#2482;</span>.
+          </p>
+          <div class="hero-cta">
+            <a class="btn" href="#demo">Book a demo</a>
+            <a class="btn ghost" href="#modules">See the modules</a>
+          </div>
+          <p class="hero-note">
+            Built for <span class="bn">&#2470;&#2482;&#2495;&#2482; &#2482;&#2503;&#2454;&#2453;</span> chambers, land consultancies, and housing-project registration desks.
+            Try the sheet &#8212; it is the live product, not a picture of one.
+          </p>
+        </div>
+
+        <!-- LIVE COST SHEET -->
+        <div class="sheet" id="sheet">
+          <div class="sheet-head">
+            <div class="ttl">Registration cost sheet <span class="bn">&#2454;&#2480;&#2458;&#2503;&#2480; &#2489;&#2495;&#2488;&#2494;&#2476;</span></div>
+            <div class="numeral-toggle" role="group" aria-label="Numeral system">
+              <button type="button" id="lat" aria-pressed="true">123</button>
+              <button type="button" id="ben" aria-pressed="false" class="bn">&#2535;&#2536;&#2537;</button>
+            </div>
+          </div>
+
+          <div class="inputs">
+            <div class="field">
+              <label for="shot">Land <span class="bn">&#2486;&#2468;&#2494;&#2434;&#2486;</span></label>
+              <input id="shot" type="number" value="9" min="0.5" max="500" step="0.5" inputmode="decimal">
+            </div>
+            <div class="field">
+              <label for="rate">Mouza rate <span class="bn">/&#2437;&#2479;&#2497;&#2468;&#2494;&#2434;&#2486;</span></label>
+              <input id="rate" type="number" value="1310" min="1" step="10" inputmode="numeric">
+            </div>
+            <div class="field">
+              <label for="src">Source tax <span class="bn">/&#2486;&#2468;&#2494;&#2434;&#2486;</span></label>
+              <input id="src" type="number" value="85000" min="0" step="1000" inputmode="numeric">
+            </div>
+          </div>
+
+          <div class="lines">
+            <p class="subhead">Land value &#183; <span class="bn">&#2477;&#2498;&#2478;&#2495;&#2480; &#2478;&#2498;&#2482;&#2509;&#2479;</span></p>
+            <div class="row gov">
+              <span class="lbl"><span class="bn">&#2534;&#2543;&#2534;&#2534; &#2437;&#2479;&#2497;&#2468;&#2494;&#2434;&#2486;</span> &#215; mouza rate</span>
+              <span class="rate" id="r-basis">900 &#215; 1,310</span>
+              <span class="leader"></span>
+              <span class="amt" id="v-value">11,79,000</span>
+            </div>
+
+            <p class="subhead">Payable to government &#183; <span class="bn">&#2474;&#2503;-&#2437;&#2480;&#2509;&#2465;&#2494;&#2480;</span></p>
+            <div class="row gov">
+              <span class="lbl"><span class="bn">&#2441;&#2510;&#2488;&#2503; &#2453;&#2480;</span>, &#167;125</span>
+              <span class="rate" id="r-src">&#2547;85,000/&#2486;&#2468;&#2494;&#2434;&#2486;</span>
+              <span class="leader"></span>
+              <span class="amt" id="v-src">7,65,000</span>
+            </div>
+            <div class="row gov">
+              <span class="lbl"><span class="bn">&#2488;&#2509;&#2469;&#2494;&#2472;&#2496;&#2479;&#2492; &#2488;&#2480;&#2453;&#2494;&#2480; &#2453;&#2480;</span></span>
+              <span class="rate">2%</span>
+              <span class="leader"></span>
+              <span class="amt" id="v-loc">23,580</span>
+            </div>
+            <div class="row gov">
+              <span class="lbl"><span class="bn">&#2488;&#2509;&#2463;&#2509;&#2479;&#2494;&#2478;&#2509;&#2474; &#2465;&#2495;&#2441;&#2463;&#2495;</span></span>
+              <span class="rate">1.5%</span>
+              <span class="leader"></span>
+              <span class="amt" id="v-stamp">17,685</span>
+            </div>
+            <div class="row gov">
+              <span class="lbl"><span class="bn">&#2480;&#2503;&#2460;&#2495;&#2488;&#2509;&#2463;&#2509;&#2480;&#2503;&#2486;&#2472; &#2475;&#2495;</span></span>
+              <span class="rate">1%</span>
+              <span class="leader"></span>
+              <span class="amt" id="v-reg">11,790</span>
+            </div>
+
+            <p class="subhead">Chamber charges &#183; <span class="bn">&#2438;&#2478;&#2494;&#2470;&#2503;&#2480; &#2454;&#2480;&#2458;</span></p>
+            <div class="row ours">
+              <span class="lbl"><span class="bn">&#2437;&#2476;&#2495;&#2453;&#2482; &#2472;&#2453;&#2482;</span></span>
+              <span class="rate">1 copy</span>
+              <span class="leader"></span>
+              <span class="amt" id="v-copy">3,000</span>
+            </div>
+            <div class="row ours">
+              <span class="lbl"><span class="bn">&#2437;&#2475;&#2495;&#2488; &#2454;&#2480;&#2458;</span></span>
+              <span class="leader"></span>
+              <span class="amt" id="v-office">5,000</span>
+            </div>
+            <div class="row ours">
+              <span class="lbl">Stamp, cartridge, court fee, compose, <span class="bn">&#2482;&#2503;&#2454;&#2453;</span></span>
+              <span class="rate">package</span>
+              <span class="leader"></span>
+              <span class="amt" id="v-pkg">25,000</span>
+            </div>
+
+            <div class="total">
+              <span class="lbl"><span class="bn">&#2478;&#2507;&#2463;</span> Total</span>
+              <span class="leader"></span>
+              <span class="amt" id="v-total">&#2547;8,51,055</span>
+            </div>
+          </div>
+
+          <div class="sheet-foot">
+            <b id="v-share">96.1%</b> of this sheet is government tax you do not control.
+            Your chamber's share is <b id="v-ours">&#2547;33,000</b> &#8212; and the client can see exactly which is which.
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ PROBLEM ============ -->
+  <section id="problem" class="band">
+    <div class="wrap">
+      <div class="sec-head">
+        <p class="eyebrow">Why the sheet decides the client</p>
+        <h2>Nobody wins a land client on price. You win on the sheet.</h2>
+        <p>
+          More than ninety percent of a registration bill is tax the chamber never touches. The client cannot judge your fee &#8212;
+          so they judge your arithmetic. Three things lose the job before the fee is ever discussed.
+        </p>
+      </div>
+
+      <div class="problems">
+        <div class="prob reveal">
+          <span class="tag">01 &#183; ROUNDING</span>
+          <h3>Round numbers are a tell</h3>
+          <p>
+            Hand-written quotes round every line up to something tidy. Clients who check the percentage
+            find the gap, and the gap is what they remember about you.
+          </p>
+          <p class="fig"><s>&#2547;24,000</s> &#8594; &#2547;23,600 &#183; <s>&#2547;18,000</s> &#8594; &#2547;17,700</p>
+        </div>
+        <div class="prob reveal">
+          <span class="tag">02 &#183; THE LUMP SUM</span>
+          <h3>One "package" line undoes the rest</h3>
+          <p>
+            A sheet that names Sonali Bank, the branch and the exact rate on four lines, then hides eight
+            items behind a single figure, spends its credibility in the last row.
+          </p>
+          <p class="fig">stamp &#183; cartridge &#183; &#2489;&#2482;&#2475; &#183; notice &#183; court fee &#183; <br>commission &#183; compose &#183; &#2479;&#2494;&#2468;&#2494;&#2479;&#2492;&#2494;&#2468;</p>
+        </div>
+        <div class="prob reveal">
+          <span class="tag">03 &#183; THE GAP AFTER</span>
+          <h3>Files go quiet between offices</h3>
+          <p>
+            Registration is the beginning. <span class="bn">&#2472;&#2494;&#2478;&#2460;&#2494;&#2480;&#2495;</span> takes another 45&#8211;60 days at the AC (Land)
+            office, and that silence is where chambers lose the repeat work.
+          </p>
+          <p class="fig">&#2488;&#2494;&#2476;-&#2480;&#2503;&#2460;&#2495;&#2488;&#2509;&#2463;&#2509;&#2480;&#2495; &#8594; &#2447;&#2488;&#2495; &#2482;&#2509;&#2479;&#2494;&#2472;&#2509;&#2465; &#8594; &#2477;&#2498;&#2478;&#2495; &#2437;&#2475;&#2495;&#2488;</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ MODULES ============ -->
+  <section id="modules">
+    <div class="wrap">
+      <div class="sec-head">
+        <p class="eyebrow">What the chamber runs on</p>
+        <h2>Four modules, one file.</h2>
+        <p>Every client is one record &#8212; quotation, papers, stage, and copy &#8212; from the first phone call to the deed in hand.</p>
+      </div>
+
+      <div class="mods">
+        <div class="mod reveal">
+          <span class="bnttl">&#2454;&#2480;&#2458;&#2503;&#2480; &#2489;&#2495;&#2488;&#2494;&#2476;</span>
+          <h3>Instant cost sheets</h3>
+          <p>Mouza rate in, itemised sheet out. Source-tax slabs stored per thana, so &#167;125 is never guessed.</p>
+          <ul>
+            <li>Every line shows its own rate</li>
+            <li>Bengali or Latin numerals, one toggle</li>
+            <li>Exports as a branded PDF quotation</li>
+          </ul>
+        </div>
+        <div class="mod reveal">
+          <span class="bnttl">&#2453;&#2494;&#2455;&#2460;&#2474;&#2468;&#2509;&#2480;</span>
+          <h3>Document checklists</h3>
+          <p>The <span class="bn">&#2453;&#2509;&#2480;&#2503;&#2468;&#2494;</span> and <span class="bn">&#2470;&#2494;&#2468;&#2494;</span> lists build themselves from the deed type. You chase what is missing, not what you remember.</p>
+          <ul>
+            <li>NID, TIN return, &#2459;&#2476;&#2495; &#8212; both sides</li>
+            <li>&#2478;&#2498;&#2482; &#2470;&#2482;&#2495;&#2482;, &#2472;&#2494;&#2478;&#2460;&#2494;&#2480;&#2495;, &#2454;&#2494;&#2460;&#2472;&#2494; &#2480;&#2486;&#2495;&#2470;</li>
+            <li>Automatic reminder when a paper is overdue</li>
+          </ul>
+        </div>
+        <div class="mod reveal">
+          <span class="bnttl">&#2475;&#2494;&#2439;&#2482; &#2463;&#2509;&#2480;&#2509;&#2479;&#2494;&#2453;&#2495;&#2434;</span>
+          <h3>Case pipeline</h3>
+          <p>Where every file stands, visible to the whole chamber &#8212; pay-orders issued, deed executed, mutation lodged.</p>
+          <ul>
+            <li>Pay-order register by bank and branch</li>
+            <li>Ageing alerts on stalled &#2478;&#2494;&#2478;&#2482;&#2494;</li>
+            <li>Assignment across &#2482;&#2503;&#2454;&#2453; and &#2488;&#2489;&#2453;&#2494;&#2480;&#2496;</li>
+          </ul>
+        </div>
+        <div class="mod reveal">
+          <span class="bnttl">&#2453;&#2509;&#2482;&#2494;&#2479;&#2492;&#2503;&#2472;&#2509;&#2463; &#2474;&#2507;&#2480;&#2509;&#2463;&#2494;&#2482;</span>
+          <h3>The client's own view</h3>
+          <p>Your client opens the same sheet you sent and the same stage you see. The phone stops ringing about the package line.</p>
+          <ul>
+            <li>Shareable link, no login to install</li>
+            <li>Stage updates by SMS in Bangla</li>
+            <li>Certified copy delivered to the portal</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ PIPELINE ============ -->
+  <section id="pipeline" class="band">
+    <div class="wrap">
+      <div class="sec-head">
+        <p class="eyebrow">The registration sequence</p>
+        <h2>Four stages, and the chamber is paid at each one.</h2>
+        <p>Most software stops at the sub-registrar's door. The revenue does not &#8212; mutation, land tax and the certified copy are separate jobs, and they belong on the same file.</p>
+      </div>
+
+      <div class="stages">
+        <div class="stage reveal">
+          <span class="idx">&#2534;&#2535;</span>
+          <h3>&#2470;&#2482;&#2495;&#2482; &#2488;&#2478;&#2509;&#2474;&#2494;&#2470;&#2472;</h3>
+          <p class="en">Drafting</p>
+          <p>Deed drawn, cost sheet approved by the client, pay-orders cut to the registrar's branch.</p>
+          <p class="meta">3&#8211;7 days</p>
+        </div>
+        <div class="stage reveal">
+          <span class="idx">&#2534;&#2536;</span>
+          <h3>&#2480;&#2503;&#2460;&#2495;&#2488;&#2509;&#2463;&#2509;&#2480;&#2503;&#2486;&#2472;</h3>
+          <p class="en">Execution</p>
+          <p>Executed and registered at the sub-registrar's office, with both parties' papers verified in advance.</p>
+          <p class="meta">1 day</p>
+        </div>
+        <div class="stage reveal">
+          <span class="idx">&#2534;&#2537;</span>
+          <h3>&#2472;&#2494;&#2478;&#2460;&#2494;&#2480;&#2495;</h3>
+          <p class="en">Mutation</p>
+          <p>Mutation filed at the AC (Land) office and followed until the new khatian is issued.</p>
+          <p class="meta">45&#8211;60 days</p>
+        </div>
+        <div class="stage reveal">
+          <span class="idx">&#2534;&#2538;</span>
+          <h3>&#2454;&#2494;&#2460;&#2472;&#2494; &#2451; &#2472;&#2453;&#2482;</h3>
+          <p class="en">Tax &amp; copy</p>
+          <p>Land tax brought current and the certified copy collected and handed over.</p>
+          <p class="meta">Recurring, yearly</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ PRICING ============ -->
+  <section id="pricing">
+    <div class="wrap">
+      <div class="sec-head">
+        <p class="eyebrow">Pricing &#183; <span class="bn">&#2463;&#2494;&#2453;&#2494;</span></p>
+        <h2>Priced against one file, not one seat.</h2>
+        <p>A single registration carries &#2547;25,000&#8211;&#2547;35,000 of chamber charges. The software costs a fraction of one file a month.</p>
+      </div>
+
+      <div class="plans">
+        <div class="plan">
+          <div class="pname">Chamber <span class="bn">&#2458;&#2503;&#2478;&#2509;&#2476;&#2494;&#2480;</span></div>
+          <div class="price">&#2547;2,500<small> /month</small></div>
+          <p class="who">One <span class="bn">&#2470;&#2482;&#2495;&#2482; &#2482;&#2503;&#2454;&#2453;</span> working alone.</p>
+          <ul>
+            <li>2 users, 25 files a month</li>
+            <li>Cost sheets and PDF quotations</li>
+            <li>Buyer and seller checklists</li>
+            <li>Thana-wise source tax slabs</li>
+          </ul>
+          <a class="btn ghost" href="#demo">Start free for 30 days</a>
+        </div>
+
+        <div class="plan feature">
+          <div class="pname">Consultancy <span class="bn">&#2453;&#2472;&#2488;&#2494;&#2482;&#2463;&#2503;&#2472;&#2509;&#2488;&#2495;</span></div>
+          <div class="price">&#2547;7,500<small> /month</small></div>
+          <p class="who">A firm with assistants, running files in parallel.</p>
+          <ul>
+            <li>10 users, unlimited files</li>
+            <li>Everything in Chamber</li>
+            <li>Case pipeline with ageing alerts</li>
+            <li>Client portal and Bangla SMS updates</li>
+            <li>Pay-order register by bank and branch</li>
+            <li>Mutation and khajna tracking</li>
+          </ul>
+          <a class="btn" href="#demo">Book a demo</a>
+        </div>
+
+        <div class="plan">
+          <div class="pname">Project <span class="bn">&#2474;&#2509;&#2480;&#2460;&#2503;&#2453;&#2509;&#2463;</span></div>
+          <div class="price">Custom</div>
+          <p class="who">Housing developers registering plots at volume.</p>
+          <ul>
+            <li>Unlimited users and projects</li>
+            <li>Bulk plot registration by mouza</li>
+            <li>Project-wise cost and handover reports</li>
+            <li>API into your sales system</li>
+            <li>Named support and onboarding</li>
+          </ul>
+          <a class="btn ghost" href="#demo">Talk to us</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ CLOSE ============ -->
+  <section id="demo" class="close band">
+    <div class="wrap">
+      <p class="eyebrow">Bring one file</p>
+      <h2>Show us your next deed. We'll build the sheet on the call.</h2>
+      <p>
+        Thirty minutes, your own mouza and rate. You leave with a finished quotation you can send that afternoon &#8212;
+        whether or not you take the software.
+      </p>
+      <div class="hero-cta">
+        <a class="btn" href="mailto:hello@thedeedhouse.com.bd">Book a demo</a>
+        <a class="btn ghost" href="tel:+880">Call the chamber</a>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site">
+  <div class="wrap foot-grid">
+    <div>
+      <div class="mark"><strong>The Deed House</strong> <span class="bn">&#2470;&#2482;&#2495;&#2482;&#2454;&#2494;&#2472;&#2494;</span></div>
+      <p style="margin-top:.5rem">Dhaka, Bangladesh</p>
+    </div>
+    <p class="disclaimer">
+      <b>On the rates.</b> Percentages shown follow the standard schedule for a <span class="bn">&#2488;&#2494;&#2475; &#2453;&#2476;&#2482;&#2494;</span> transfer;
+      source tax under <b>&#167;125 of the Income Tax Act 2023</b> is slab-based and varies by thana and land class.
+      Rates are configurable per office and should be confirmed against your sub-registrar before a quotation is issued.
+      Figures on this page are illustrative, not tax advice.
+    </p>
+  </div>
+</footer>
+
+<script>
+(function(){
+  "use strict";
+
+  /* ---------- Bangladeshi digit grouping: 851100 -> 8,51,100 ---------- */
+  function group(n){
+    n = Math.round(n);
+    var neg = n < 0; n = Math.abs(n);
+    var s = String(n);
+    if (s.length <= 3) return (neg?"-":"") + s;
+    var last3 = s.slice(-3), rest = s.slice(0, -3);
+    rest = rest.replace(/\B(?=(\d{2})+(?!\d))/g, ",");
+    return (neg?"-":"") + rest + "," + last3;
+  }
+
+  var BN = "\u09E6\u09E7\u09E8\u09E9\u09EA\u09EB\u09EC\u09ED\u09EE\u09EF";
+  var bengali = false;
+  function digits(str){ return bengali ? str.replace(/[0-9]/g, function(d){ return BN[+d]; }) : str; }
+
+  /* ---------- elements ---------- */
+  var $ = function(id){ return document.getElementById(id); };
+  var inShot = $("shot"), inRate = $("rate"), inSrc = $("src");
+
+  var out = {
+    basis:  $("r-basis"),
+    srcRate:$("r-src"),
+    value:  $("v-value"),
+    src:    $("v-src"),
+    loc:    $("v-loc"),
+    stamp:  $("v-stamp"),
+    reg:    $("v-reg"),
+    copy:   $("v-copy"),
+    office: $("v-office"),
+    pkg:    $("v-pkg"),
+    total:  $("v-total"),
+    share:  $("v-share"),
+    ours:   $("v-ours")
+  };
+
+  var FIXED = { copy: 3000, office: 5000, pkg: 25000 };
+  var prev = {};
+
+  function num(el, fallback){
+    var v = parseFloat(el.value);
+    return (isFinite(v) && v > 0) ? v : fallback;
+  }
+
+  function paint(key, el, text){
+    el.textContent = text;
+    if (prev[key] !== undefined && prev[key] !== text){
+      var row = el.closest(".row");
+      if (row){
+        row.classList.remove("flash");
+        void row.offsetWidth;
+        row.classList.add("flash");
+        setTimeout(function(){ row.classList.remove("flash"); }, 520);
+      }
+    }
+    prev[key] = text;
+  }
+
+  function compute(){
+    var shot = num(inShot, 9);
+    var rate = num(inRate, 1310);
+    var srcRate = parseFloat(inSrc.value);
+    if (!isFinite(srcRate) || srcRate < 0) srcRate = 85000;
+
+    var oyu   = shot * 100;               /* 1 shotangsho = 100 oyutangsho */
+    var value = oyu * rate;
+
+    var src   = shot * srcRate;
+    var loc   = value * 0.02;
+    var stamp = value * 0.015;
+    var reg   = value * 0.01;
+
+    var govt  = src + loc + stamp + reg;
+    var ours  = FIXED.copy + FIXED.office + FIXED.pkg;
+    var total = govt + ours;
+
+    out.basis.textContent   = digits(group(oyu) + " \u00D7 " + group(rate));
+    out.srcRate.textContent = digits("\u09F3" + group(srcRate)) + "/\u09B6\u09A4\u09BE\u0982\u09B6";
+
+    paint("value",  out.value,  digits(group(value)));
+    paint("src",    out.src,    digits(group(src)));
+    paint("loc",    out.loc,    digits(group(loc)));
+    paint("stamp",  out.stamp,  digits(group(stamp)));
+    paint("reg",    out.reg,    digits(group(reg)));
+    paint("copy",   out.copy,   digits(group(FIXED.copy)));
+    paint("office", out.office, digits(group(FIXED.office)));
+    paint("pkg",    out.pkg,    digits(group(FIXED.pkg)));
+
+    out.total.textContent = digits("\u09F3" + group(total));
+    out.share.textContent = digits((govt / total * 100).toFixed(1)) + "%";
+    out.ours.textContent  = digits("\u09F3" + group(ours));
+  }
+
+  [inShot, inRate, inSrc].forEach(function(el){
+    el.addEventListener("input", compute);
+  });
+
+  /* ---------- numeral toggle ---------- */
+  var latBtn = $("lat"), benBtn = $("ben");
+  function setNumerals(useBn){
+    bengali = useBn;
+    latBtn.setAttribute("aria-pressed", String(!useBn));
+    benBtn.setAttribute("aria-pressed", String(useBn));
+    prev = {};
+    compute();
+  }
+  latBtn.addEventListener("click", function(){ setNumerals(false); });
+  benBtn.addEventListener("click", function(){ setNumerals(true); });
+
+  compute();
+  prev = {};
+
+  /* ---------- generative cadastral parcel map ---------- */
+  var canvas = $("parcels");
+  var ctx = canvas.getContext("2d");
+
+  /* seeded PRNG so the survey sheet looks the same on every load */
+  function mulberry32(a){
+    return function(){
+      a |= 0; a = a + 0x6D2B79F5 | 0;
+      var t = Math.imul(a ^ a >>> 15, 1 | a);
+      t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t;
+      return ((t ^ t >>> 14) >>> 0) / 4294967296;
+    };
+  }
+
+  function drawParcels(){
+    var dpr = Math.min(window.devicePixelRatio || 1, 2);
+    var w = canvas.clientWidth, h = canvas.clientHeight;
+    if (!w || !h) return;
+    canvas.width  = w * dpr;
+    canvas.height = h * dpr;
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    ctx.clearRect(0, 0, w, h);
+
+    var cs = getComputedStyle(document.documentElement);
+    var line   = cs.getPropertyValue("--rule").trim()      || "#C3CBBA";
+    var accent = cs.getPropertyValue("--accent").trim()    || "#5E3B76";
+    var mute   = cs.getPropertyValue("--ink-mute").trim()  || "#6A756E";
+
+    var rnd = mulberry32(20250925);
+    var cells = [];
+
+    /* recursive subdivision -> land parcels of uneven size, as a mouza sheet reads */
+    (function split(x, y, cw, ch, depth){
+      var minSide = 84;
+      if (depth > 5 || (cw < minSide * 2 && ch < minSide * 2) || (depth > 2 && rnd() < 0.24)){
+        cells.push([x, y, cw, ch]);
+        return;
+      }
+      var vertical = cw > ch ? rnd() < 0.82 : rnd() < 0.18;
+      var t = 0.34 + rnd() * 0.32;
+      if (vertical){
+        var sx = cw * t;
+        split(x, y, sx, ch, depth + 1);
+        split(x + sx, y, cw - sx, ch, depth + 1);
+      } else {
+        var sy = ch * t;
+        split(x, y, cw, sy, depth + 1);
+        split(x, y + sy, cw, ch - sy, depth + 1);
+      }
+    })(-w * 0.14, -h * 0.16, w * 1.3, h * 1.34, 0);
+
+    ctx.save();
+    ctx.translate(w / 2, h / 2);
+    ctx.rotate(-0.035);
+    ctx.translate(-w / 2, -h / 2);
+    ctx.globalAlpha = 0.5;
+    ctx.lineWidth = 1;
+    ctx.lineJoin = "round";
+    ctx.font = '10px ui-monospace, "Cascadia Mono", Consolas, monospace';
+
+    cells.forEach(function(c, i){
+      var x = c[0], y = c[1], cw = c[2], ch = c[3];
+      var j = function(){ return (rnd() - 0.5) * 7; };  /* hand-drawn boundary jitter */
+      var p = [
+        [x + j(),      y + j()],
+        [x + cw + j(), y + j()],
+        [x + cw + j(), y + ch + j()],
+        [x + j(),      y + ch + j()]
+      ];
+
+      ctx.beginPath();
+      ctx.moveTo(p[0][0], p[0][1]);
+      for (var k = 1; k < 4; k++) ctx.lineTo(p[k][0], p[k][1]);
+      ctx.closePath();
+
+      if (rnd() < 0.1){
+        ctx.globalAlpha = 0.09;
+        ctx.fillStyle = accent;
+        ctx.fill();
+        ctx.globalAlpha = 0.5;
+      }
+
+      ctx.strokeStyle = line;
+      ctx.stroke();
+
+      if (cw > 108 && ch > 62 && rnd() < 0.5){
+        ctx.globalAlpha = 0.34;
+        ctx.fillStyle = mute;
+        var plot = String(102 + i * 7).replace(/[0-9]/g, function(d){ return BN[+d]; });
+        ctx.fillText(plot, x + 11, y + 21);
+        ctx.globalAlpha = 0.5;
+      }
+    });
+
+    ctx.restore();
+  }
+
+  var rt;
+  function scheduleDraw(){
+    clearTimeout(rt);
+    rt = setTimeout(drawParcels, 140);
+  }
+  window.addEventListener("resize", scheduleDraw);
+  drawParcels();
+
+  var dm = window.matchMedia("(prefers-color-scheme: dark)");
+  (dm.addEventListener ? dm.addEventListener.bind(dm, "change") : dm.addListener.bind(dm))(drawParcels);
+
+  /* ---------- scroll reveal ---------- */
+  if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches && "IntersectionObserver" in window){
+    var io = new IntersectionObserver(function(entries){
+      entries.forEach(function(e){
+        if (e.isIntersecting){ e.target.classList.add("in"); io.unobserve(e.target); }
+      });
+    }, { rootMargin: "0px 0px -8% 0px", threshold: 0.1 });
+    document.querySelectorAll(".reveal").forEach(function(el, i){
+      el.style.transitionDelay = (i % 4) * 70 + "ms";
+      io.observe(el);
+    });
+  } else {
+    document.querySelectorAll(".reveal").forEach(function(el){ el.classList.add("in"); });
+  }
+})();
+</script>
