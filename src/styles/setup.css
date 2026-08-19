@@ -1,0 +1,52 @@
+/* ============ SETUP: ONE TABLE OF COST LINES ============ */
+
+/* group filter */
+.chips{display:flex;flex-wrap:wrap;gap:.4rem;margin-top:1.4rem}
+.chip{
+  display:inline-flex;align-items:center;gap:.45rem;
+  font:inherit;font-size:.8rem;font-weight:600;color:var(--ink-soft);
+  background:var(--surface);border:1px solid var(--rule);border-radius:999px;
+  padding:.3rem .8rem;cursor:pointer;
+}
+.chip:hover{border-color:var(--accent);color:var(--ink)}
+.chip.on{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
+.chip b{font-family:var(--mono);font-size:.72rem;font-weight:600;opacity:.75}
+
+.panel.rates{margin-top:.9rem}
+
+/* the cost-type tag is what distinguishes one line from another */
+.tag{
+  display:inline-block;font-size:.66rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;
+  padding:.1rem .45rem;border-radius:2px;border:1px solid var(--rule);
+  color:var(--ink-mute);background:var(--surface-2);white-space:nowrap;
+}
+html[lang="bn"] .tag{font-size:.76rem;letter-spacing:0;text-transform:none}
+.tag.small{font-size:.62rem;font-weight:600;margin-left:.5rem;vertical-align:.08em}
+html[lang="bn"] .tag.small{font-size:.72rem}
+.tag-value{border-color:var(--accent-line);color:var(--accent);background:var(--accent-soft)}
+.tag-govt{border-color:var(--flag);color:var(--flag);background:var(--flag-soft)}
+.tag-chamber{border-color:var(--ok);color:var(--ok);background:var(--ok-soft)}
+
+/* the band that opens each cost group inside the single table */
+.group-row td{
+  background:var(--ground-deep);
+  border-bottom:1px solid var(--rule);
+  padding-top:.75rem;padding-bottom:.5rem;
+}
+.rates .tbl tr:not(.group-row) td{vertical-align:middle}
+.cost-name{font-weight:600}
+.tbl .muted{color:var(--ink-mute);font-size:.8rem}
+
+/* ৳ 1,310  ·  2 % — the unit sits outside the input so the number stays tabular */
+.rate-cell{display:inline-flex;align-items:center;justify-content:flex-end;gap:.3rem}
+.rate-cell i{font-style:normal;font-family:var(--mono);font-size:.78rem;color:var(--ink-mute)}
+.rate-cell i:empty{display:none}
+.rates .cell-input{max-width:7rem;text-align:right}
+
+.lock{font-family:var(--mono);font-size:.85rem;color:var(--ink-mute);cursor:help}
+
+/* on a phone the basis column goes — the cost-type tag already implies it */
+@media (max-width:640px){
+  .rates .tbl th:nth-child(4),.rates .tbl td:nth-child(4){display:none}
+  .rates .tbl .group-row td{display:table-cell}
+}

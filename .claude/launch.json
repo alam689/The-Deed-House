@@ -3,8 +3,8 @@
   "configurations": [
     {
       "name": "deed-house",
-      "runtimeExecutable": "python",
-      "runtimeArgs": ["-m", "http.server", "8791"],
+      "runtimeExecutable": "npm",
+      "runtimeArgs": ["run", "dev"],
       "port": 8791
     }
   ]
